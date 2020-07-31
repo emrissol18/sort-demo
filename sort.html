@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+    body, html{
+        padding:0;
+        margin: 0;
+    }
+    #toolbar{
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid #e4e4e4;
+        padding:20px 0;
+    }
+    #content{
+        text-align: center;
+    }
+    div.block{
+        transition: .4s;
+        background-color: #313131;
+    	color:white;
+        font-size:18px;
+        margin-right: 4px;
+        display: inline-block;
+        border-bottom-right-radius: 4px;
+        border-bottom-left-radius: 4px;
+        font-family: monospace sans-serif;
+    }
+    .btn{
+        padding:10px;
+        border: none;
+        background-color: #f3f3f3;
+        color: #404040;
+        font-size: 20px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    #toolbar_wrap .tb{
+        display: inline-block; margin: 0 10px;
+    }
+    #speedChS{
+        font-size: 20px;
+        height: 38px;
+    }
+    #amountChI{
+        height: 34px;
+        font-size: 22px;
+        text-align: center;
+        width: 120px;
+    }
+    #amountChI, #speedChS{
+        line-height: 40px;
+        color: #404040;
+        border-radius: 4px;
+        border: 1px solid lightgray;
+    }
+</style>
+<body>
+    <div id="root">
+        <div id="toolbar">
+            <div id="toolbar_wrap" title="Sort select">
+                <div class="tb">
+                    <select id="speedChS" title="Speed">
+                        <option value="1200">Very slow</option>
+                        <option value="800">Slow</option>
+                        <option value="400" selected>Medium</option>
+                        <option value="200">Fast</option>
+                    </select>
+                </div>
+                <div class="tb">
+                    <button class="btn">bubble</button>
+                    <button class="btn">selection</button>
+                    <button class="btn">insertion</button>
+                    <button class="btn">shell</button>
+                </div>
+                <div class="tb">
+                    <input type="text" id="amountChI" placeholder="Amount..." title="Amount (2-28)">
+                </div>
+            </div>
+        </div>
+        <div id="content"></div>
+    </div>
+</body>
+<script type="text/javascript" src="js/sort.js"></script>
+</html>
