@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Sort Demo</title>
 </head>
 <style>
     body, html{
@@ -13,21 +13,31 @@
         text-align: center;
         width: 100%;
         border-bottom: 1px solid #e4e4e4;
-        padding:20px 0;
+        padding:20px 0 4px 0;
     }
-    #content{
+    #content, #indices{
         text-align: center;
+    }
+    #content div, #indices div, #statusText1, #statusText2 {
+        font-family: monospace;
+    }
+    #content div, #indices div {
+        width: 36px;
+        display: inline-block;
+        color:white;
+        margin-right: 4px;
+        font-size:18px;
+       
+    }
+    #indices div {
+        background-color: #c8c8c8;
+        height: 24px;
     }
     div.block{
         transition: .4s;
         background-color: #313131;
-    	color:white;
-        font-size:18px;
-        margin-right: 4px;
-        display: inline-block;
         border-bottom-right-radius: 4px;
         border-bottom-left-radius: 4px;
-        font-family: monospace sans-serif;
     }
     .btn{
         padding:10px;
@@ -57,6 +67,9 @@
         border-radius: 4px;
         border: 1px solid lightgray;
     }
+    #statusText {
+        margin: 10px auto;
+    }
 </style>
 <body>
     <div id="root">
@@ -64,10 +77,11 @@
             <div id="toolbar_wrap" title="Sort select">
                 <div class="tb">
                     <select id="speedChS" title="Speed">
-                        <option value="1200">Very slow</option>
-                        <option value="800">Slow</option>
-                        <option value="400" selected>Medium</option>
-                        <option value="200">Fast</option>
+                        <option value="2200" selected>Very slow</option>
+                        <option value="1400">Slow</option>
+                        <option value="800">Medium</option>
+                        <option value="400">Fast</option>
+                        <option value="100">Very Fast</option>
                     </select>
                 </div>
                 <div class="tb">
@@ -75,12 +89,15 @@
                     <button class="btn">selection</button>
                     <button class="btn">insertion</button>
                     <button class="btn">shell</button>
+                    <button class="btn">quick</button>
                 </div>
                 <div class="tb">
                     <input type="text" id="amountChI" placeholder="Amount..." title="Amount (2-28)">
                 </div>
             </div>
+            <div id="statusText"><span id="statusText1"></span> | <span id="statusText2"></span></div>
         </div>
+        <div id="indices"></div>
         <div id="content"></div>
     </div>
 </body>

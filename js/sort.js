@@ -1,25 +1,28 @@
 const l = console.log;
-const MAX = 520, MIN = 24, W_DEFAULT = 36;
-
+const MAX = 99, MIN = 0;
+const DIV_MIN_H = 24;
 const root = document.getElementById("root");
 const content = root.querySelector("#content");
-let divs=[];
+const indices = root.querySelector("#indices");
+const statusText1 = root.querySelector("#statusText1");
+const statusText2 = root.querySelector("#statusText2");
 
+
+let divs=[];
 let timeTimeOut = MAX;//for time select (+ ~pause)
 let timeoutHolder=[];
-
-
 let arrLength = 8;//28 max
 let arr=[];
-
-//indices: 0:i, 1:j, 2:isSwap [,3:isMin]
+//indices: 0:i, 1:j, 2:isSwap [,3:remember]
 let records=[];
+
 
 let sortFuncHolder = {
     bubble: function (arr, arrLength) { bubbleSort(arr,arrLength); },
     selection: function (arr, arrLength) { selectionSort(arr,arrLength); },
     insertion: function (arr, arrLength) { insertionSort(arr,arrLength); },
     shell: function (arr, arrLength) { shellSort(arr,arrLength); },
+    quick: function (arr, arrLength) { quickSort(arr, 0, arrLength-1); },
 };
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -43,12 +46,21 @@ function sortBtnEventListener(event){
     try {
         arr=Array.apply(null, new Array(arrLength)).map((el)=> random(MIN, MAX));
         divs=createDivs(arr);
+        let indicesDivs = [];
+        for (var i = 0; i < arrLength; i++) {
+            indicesDivs.push(createDiv(i, false));
+        }
+        indices.textContent="";
+        indices.append(...indicesDivs);
         content.textContent="";
         content.append(...divs);
         sortFuncHolder[event.target.innerText](arr, arrLength);
         run(0, divs, records.length, timeTimeOut);
+        console.log(arr);
+        console.log(records);
     }catch (e) {
-        window.location.reload();
+        console.log(e);
+        // window.location.reload();
     }
 }
 //get array length from input value or set default
@@ -65,7 +77,7 @@ function getArrLength(){
 function getTimeOutVal() {
     let speedChS = document.getElementById('speedChS');
     let _thisValue=parseInt(speedChS.options[speedChS.selectedIndex].value);
-    if(!isNaN(_thisValue) && _thisValue <= 1200 && _thisValue >= 200 ){
+    if(!isNaN(_thisValue) && _thisValue <= 2200 && _thisValue >= 100 ){
         timeTimeOut=_thisValue;
     }/*else{
         speedChS.value=timeTimeOut+'';//set default
@@ -136,11 +148,12 @@ function createDivs(arr) {
     return divs;
 }
 
-function createDiv(number) {
+function createDiv(number, style=true) {
     let div = document.createElement("div");
-    div.className ="block";
-    div.style.width = W_DEFAULT+"px";
-    div.style.height = number+"px";
+    if (style) {
+        div.className ="block";
+        div.style.height = (DIV_MIN_H + number)+"px";
+    }
     div.innerText = number;
     return div;
 }
@@ -164,7 +177,7 @@ function selectionSort(arr, length) {
         for(let j=i+1; j<length;j++){
             if(arr[min]>arr[j]){
                 min=j;
-                records.push([min, j, false, true, true]);
+                records.push([min, j, false, true]);
             }
             records.push([min, j, false, true]);
         }
@@ -212,3 +225,37 @@ function random(min, max) {
     return Math.floor(Math.random() * (max - min + 1) ) + min;
 }
 
+
+function quickSort(arr, lo, hi) {
+    if (hi <= lo) return;   
+    let j = partition(arr, lo, hi); // Partition (see page 291 [Pearson Algorithms]).
+    quickSort(arr, lo, j-1); // Sort left part a[lo .. j-1].
+    quickSort(arr, j+1, hi); // Sort right part a[j+1 .. hi].
+}
+
+// Partition into a[lo..i-1], a[i], a[i+1..hi].
+function partition(arr, lo, hi) {
+    let i = lo, j = hi+1; // left and right scan indices
+    let v = arr[lo]; // partitioning item
+    records.push[lo, lo, false];
+    statusText1.innerText = "v: " + v;
+    // Scan right, scan left, check for scan complete, and exchange.
+    while (true) {
+        while (v > arr[++i]) {
+            records.push([lo, i, false]);
+            statusText2.innerText = v + " > " + arr[i];
+            if (i == hi) break;
+        }
+        while (v < arr[--j]) {
+            records.push([lo, i, false]);
+                statusText2.innerText = v + " < " + arr[j];
+            if (j == lo) break;
+        }
+        if (i >= j) break;
+        swap(arr, i, j);
+        records.push([i, j, true]);
+    }
+    swap(arr, lo, j);
+    records.push([lo, j, true]);
+    return j; // with a[lo..j-1] <= a[j] <= a[j+1..hi].
+}
